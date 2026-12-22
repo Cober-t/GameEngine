@@ -11,7 +11,7 @@ En cada tarea se indica **quién escribe**: *Claude* (mecánico, el usuario revi
 
 ## Fase 1 — Revisión de errores del código
 El objetivo es encontrar fallos reales (bugs, fugas de memoria, comportamiento indefinido y código muerto peligroso) **antes** de reorganizar y migrar. El Launcher queda fuera.
-- [x] **1.1** Informe de revisión: Core, Events, Input, Window, Log, Profiler, Utils/DataFile. Se entrega una lista ordenada por gravedad, con archivo:línea, qué falla y por qué. *Claude informa, el usuario decide qué se arregla.* Informe: `docs/REVISION-1.1.md`.
+- [x] **1.1** Informe de revisión: Core, Events, Input, Window, Log, Profiler, Utils/DataFile. Se entrega una lista ordenada por gravedad, con archivo:línea, qué falla y por qué. *Claude informa, el usuario decide qué se arregla.* Informe: `docs/ejercicios/fase-1/1.1-informe.html`.
 - [ ] **1.2** Informe de revisión: Render (GraphicsDevice, Buffer, Texture, TextureArray, Shader, Framebuffer, Primitives, Camera). *Ídem.*
 - [ ] **1.3** Informe de revisión: Scene, ECS, Components, SceneSerializer, Systems, Physics2D, NativeScripting, Audio. *Ídem.*
 - [ ] **1.4** Informe de revisión: Editor (EditorLayer y paneles) y Game. *Ídem.*
@@ -42,8 +42,39 @@ Herramienta: **px** (https://github.com/byBretema/px), con el instalador en `~/D
 - [ ] **2.5** Assets: una sola ubicación. Separar los **assets del motor/editor** (shaders, iconos, fuentes por defecto) de los **assets del proyecto de juego** y hacer que `PathService` lea de las dos. Eliminar `assets/` + `Editor/assets/` + `Game/assets/` duplicados. *Mixto.*
 - [ ] **2.6** Limpiar `setup/`: `Setup.py`/`SetupPython.py` son de la época de premake; quitar `ROOT` fijo en `BuildAndLaunch.bat`, `Engine.log` e `imgui.ini` sueltos, y actualizar `SETUP.md`. *Claude.*
 - [ ] **2.7** Pasar `Game/ScriptModule` de premake (con rutas de otro PC) a un target CMake `ScriptModule` (DLL). Actualizar las plantillas del Launcher que generan premake. *Mixto.*
-- [ ] **2.8** Infraestructura de tests: un framework ligero (doctest o Catch2) + `ctest`, con primeros tests de lo que es puro (UUID, DataFile, Timestep, LayerStack, Events). A partir de aquí, la verificación incluye `ctest`. *Mixto.*
+- [ ] **2.8** Infraestructura de tests: un framework ligero (doctest o Catch2), un target `EngineTests` y `ctest`, con un primer test que compruebe que todo funciona. A partir de aquí, la verificación incluye `ctest`. *Mixto.*
 - [ ] **2.9** Sacar de git lo generado: `Editor/Engine.log`, `Editor/imgui.ini`, `Game/imgui.ini`, `Editor/build/.../ScriptModule.dll` y `libraries/premake/premake5.exe` (si deja de hacer falta). *Claude.*
+- [ ] **2.10** Tests unitarios diseñados para este motor. Cada uno protege un comportamiento real; los fallos del informe 1.1 ya corregidos se convierten en tests de regresión. *Claude los escribe, el usuario los revisa.*
+
+  | Módulo | Qué comprueban | Fallo que evitan |
+  |---|---|---|
+  | `Input` | Con eventos de SDL simulados: `Pressed` y `Released` duran un frame y `Held` se mantiene | G1 |
+  | `Timestep` | Primer frame, tope tras un parón (con un reloj simulado) | G6 |
+  | `DataFile` | Lo guardado se lee igual: textos vacíos, comillas, saltos de línea, decimales pequeños; archivos mal formados | G4, M10, L2, L3, L4 |
+  | `UUID` y escenas | El identificador es el mismo tras guardar y cargar | G3 |
+  | `Random` | Los valores no salen del rango, también con negativos | G2 |
+  | `DecomposeTransform` | Descomponer y recomponer da la misma matriz; escala cero o negativa | M8 |
+  | `LayerStack` y eventos | Orden de capas, quitar una que no está, eventos ya capturados | L1, M3 |
+  | `Project` | Un `project.json` roto o incompleto da error sin cerrar el programa | M7 |
+
+  Lo que necesita GPU o ventana no va aquí: se cubre con las capturas y el benchmark (Fases 3A y 3B) y con el MCP (Fase 6).
+- [ ] **2.11** Lección sobre los tests, en una página del índice. Explica cómo se han hecho y, para cada grupo: qué hace, qué problema cubre y cómo lo detecta. Incluye una demostración: se reintroduce un fallo a propósito, el test falla, y se deshace. *Claude explica; el usuario escribe un test propio para practicar.*
+
+A partir de la 2.10, cada fallo corregido y cada módulo nuevo que se pueda probar sin GPU añade su test en la misma tarea.
+
+## Fase 3A — Medir antes de la migración
+Sirve de punto de partida para saber qué mejora y qué empeora. La migración ya está empezada, así que el «antes» de rendimiento se mide en la rama `main` (OpenGL). La memoria se limpia en la rama de trabajo, que es el código que se queda.
+Requisitos: VSync desactivable (M2) y sin la fuga a propósito de `main.cpp` (1.5-E).
+- [ ] **3A.1** Comprobar que `main` compila y arranca en este equipo (usa premake) y preparar una copia aparte con `git worktree`. Si cuesta demasiado, se decide si se renuncia a comparar con OpenGL. *Claude.*
+- [ ] **3A.2** Diseñar el benchmark:
+  - Escenas fijas y repetibles: muchos quads de color, muchos sprites con textura, líneas y círculos, y una escena normal.
+  - Mismas condiciones: Release, sin VSync ni capas de validación, misma resolución, calentamiento y varias pasadas.
+  - Qué se anota: mediana y percentil 99 del tiempo de frame en CPU, draw calls, memoria y tiempo de carga.
+  - Tiempo de GPU con una herramienta externa, porque SDL GPU no ofrece consultas de tiempo.
+
+  *Usuario: elegir qué medir y por qué es parte del aprendizaje.*
+- [ ] **3A.3** Medir en `main` y guardar los resultados con el equipo, el driver y el commit. *Mixto.*
+- [ ] **3A.4** Fugas de memoria: dejar a cero el informe de la CRT al cerrar Editor y Game, y sin avisos de recursos de GPU vivos en las capas de validación. Después, repetir cargar escena, Play y Stop muchas veces y comprobar que la memoria no crece. AddressSanitizer encuentra accesos inválidos, pero en Windows no detecta fugas. *Usuario.*
 
 ## Fase 3 — Migración OpenGL → SDL3 GPU (hasta paridad con `main`)
 La paridad es con la rama `main` (backend `Platforms/OpenGL`). Para cada capacidad: Claude explica el modelo de SDL GPU que interviene (command buffer, render pass, pipeline, transfer buffer, sampler…), el usuario implementa o revisa, y se comprueba lado a lado con `main`.
@@ -65,6 +96,13 @@ La paridad es con la rama `main` (backend `Platforms/OpenGL`). Para cada capacid
 | Debug draw de físicas 2D | **pendiente** (hay que reescribirlo para Box2D v3) |
 | Cubo / 3D básico | **pendiente**: `Cube::Init` comentado en `Render2D::Start` |
 | ImGui sobre SDL GPU | hecho |
+
+## Fase 3B — Medir después de la migración
+Se hace al alcanzar la paridad con `main` y antes de añadir gráficos nuevos.
+- [ ] **3B.1** Repetir el benchmark de la 3A.2 con SDL3 GPU, en las mismas condiciones, y compararlo con OpenGL. Informe con las diferencias y su causa probable. *Mixto.*
+- [ ] **3B.2** Optimizar solo lo que el informe señale, midiendo antes y después de cada cambio. *Usuario.*
+- [ ] **3B.3** Repetir las pruebas de fugas de la 3A.4, con atención a texturas, buffers, pipelines y framebuffers. *Usuario.*
+- [ ] **3B.4** Dejar el benchmark como prueba repetible, para detectar si la Fase 4 empeora el rendimiento. *Mixto.*
 
 ## Fase 4 — Gráficos en formato ejercicio (con libros)
 Cada tarea es un ejercicio: lectura → objetivo → pistas → el usuario implementa → corrección. El orden es orientativo y se ajusta con el usuario.

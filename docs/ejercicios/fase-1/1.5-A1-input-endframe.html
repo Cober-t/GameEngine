@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.5-A1 · ¿Cuándo termina un frame de entrada?</title><link rel="stylesheet" href="../recursos/estilo.css"></head>
+<body><main>
+<h1>¿Cuándo termina un frame de entrada?</h1>
+<p class="meta"><span>Ejercicio <b>1.5-A1</b></span><span>Fallo <b>G1</b> del <a href="../index.html#1.1" target="_top">informe 1.1</a></span><span>Dificultad <b>baja</b></span><span>Estado <b>esperando tu implementación</b></span></p>
+
+<h2>Contexto</h2>
+<p><code>Input</code> guarda un estado por tecla. <code>Pressed</code> (se acaba de pulsar) y <code>Released</code> (se acaba de soltar) son <strong>flancos</strong>: deben durar exactamente un frame. <code>Held</code> dura mientras la tecla siga abajo.</p>
+<p><code>Input::EndFrame()</code> hace avanzar los flancos: <code>Pressed</code> pasa a <code>Held</code> y <code>Released</code> pasa a <code>None</code>. El problema es cuándo se llama.</p>
+<figure>
+<ol class="flow">
+<li><code>ProcessEvents()</code><span>Llega el evento: pulsas la tecla</span><span class="st pressed">Pressed</span></li>
+<li class="here"><code>Input::EndFrame()</code><span>El flanco avanza demasiado pronto</span><span class="st held">Held</span></li>
+<li><code>RunEditor()</code><span>La interfaz pregunta <code>IsKeyPressed</code>: <span class="miss">false</span></span><span class="st held">Held</span></li>
+<li><code>RunRender()</code><span>La lógica pregunta <code>IsKeyPressed</code>: <span class="miss">false</span></span><span class="st held">Held</span></li>
+</ol>
+<figcaption>Un frame de hoy, de arriba abajo. A la derecha, el estado de la tecla al terminar cada paso.</figcaption>
+</figure>
+<p><code>IsKeyDown</code> sí funciona, porque también acepta <code>Held</code>. Por eso el fallo pasa desapercibido.</p>
+
+<h2>Objetivo</h2>
+<p><code>IsKeyPressed</code> e <code>IsKeyReleased</code> dan <code>true</code> durante <strong>un solo frame completo</strong>, tanto en <code>OnImGuiRender</code> como en <code>OnUpdate</code>. Lo mismo para ratón y mando.</p>
+<figure>
+<table class="states">
+<thead><tr><th>Lo que ve la lógica</th><th>Frame 1</th><th>Frame 2<br>pulsas</th><th>Frame 3</th><th>Frame 4<br>sueltas</th><th>Frame 5</th></tr></thead>
+<tbody>
+<tr><th>Hoy</th><td><span class="st none">None</span></td><td><span class="st held">Held</span></td><td><span class="st held">Held</span></td><td><span class="st none">None</span></td><td><span class="st none">None</span></td></tr>
+<tr><th>Al acabar</th><td><span class="st none">None</span></td><td><span class="st pressed">Pressed</span></td><td><span class="st held">Held</span></td><td><span class="st released">Released</span></td><td><span class="st none">None</span></td></tr>
+</tbody></table>
+<figcaption>Hoy se pierden los dos flancos: el de pulsar y el de soltar.</figcaption>
+</figure>
+
+<h2>Dónde mirar</h2>
+<ul>
+<li><code>Engine/src/Core/EngineApp.cpp</code>: <code>Run()</code> (línea 194) y <code>ProcessEvents()</code> (línea 207).</li>
+<li><code>Engine/src/Core/Input.cpp</code>: <code>OnEvent()</code> (línea 50) y <code>EndFrame()</code> (línea 181).</li>
+</ul>
+
+<h2>Qué hacer</h2>
+<ol>
+<li><strong>Reproduce el fallo antes de tocar nada.</strong> En <code>Editor::OnUpdate</code> (<code>Editor/src/EditorLayer.cpp</code>) añade un log temporal que escriba cuando <code>IsKeyPressed</code> y cuando <code>IsKeyReleased</code> den <code>true</code> para una tecla, por ejemplo la P. No debería salir nada.</li>
+<li>Decide en qué punto del frame tiene que avanzar el estado y haz el cambio.</li>
+<li>Repite la prueba y quita el log temporal.</li>
+</ol>
+<p class="question"><strong>Para pensar, y me lo cuentas al avisarme:</strong> si pulsas y sueltas una tecla dentro del mismo frame, ¿qué verá la lógica después de tu cambio? ¿Por qué? No hace falta arreglarlo todavía.</p>
+
+<h2>Para leer</h2>
+<ul>
+<li><a href="https://gameprogrammingpatterns.com/game-loop.html">Game Loop, de <i>Game Programming Patterns</i></a>. Es la lectura principal: fíjate en el orden entrada, actualizar, dibujar.</li>
+<li><a href="https://wiki.libsdl.org/SDL3/SDL_PollEvent">SDL_PollEvent</a>, en la wiki de SDL3.</li>
+<li><a href="https://wiki.libsdl.org/SDL3/SDL_KeyboardEvent">SDL_KeyboardEvent</a>. Mira el campo <code>repeat</code> y por qué <code>OnEvent</code> lo descarta.</li>
+</ul>
+
+<h2>Criterios de aceptación</h2>
+<ul>
+<li>Una pulsación de P escribe una línea de <code>Pressed</code> y, al soltar, una de <code>Released</code>.</li>
+<li>Mantener P pulsada no escribe más líneas.</li>
+<li>La cámara y los atajos del editor (Q, W, E, R) siguen igual.</li>
+<li>No queda ningún log temporal.</li>
+</ul>
+
+<h2>Pistas</h2>
+<p class="soft">Ábrelas solo si te atascas, de una en una.</p>
+<details><summary>Pista 1</summary><p>El nombre de la función ya lo dice. ¿Quién más tiene que haber leído la entrada antes de que el frame termine?</p></details>
+<details><summary>Pista 2</summary><p><code>Run()</code> es la única función que ve el frame entero. <code>Input.cpp</code> no necesita cambios para cumplir los criterios.</p></details>
+
+<h2>Revisión</h2>
+<p class="soft">Se rellena cuando avises: qué está bien, qué corregir y qué conviene repasar.</p>
+</main></body></html>

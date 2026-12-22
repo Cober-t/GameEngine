@@ -1,0 +1,38 @@
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#161616);--side:light-dark(#f5f4f2,#1e1e1e);--ink:light-dark(#1b1b1b,#ebebeb);--soft:light-dark(#66635f,#a5a29d);
+--line:light-dark(#e2e0dc,#353535);--acc:light-dark(#c63d17,#ff8a62);--tint:light-dark(#fcebe5,#3a221a);
+--green:light-dark(#dff0e2,#1f3a26);--blue:light-dark(#e2eafb,#20304f);--amber:light-dark(#fbeccb,#443514);--grey:light-dark(#efedea,#2a2a2a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+main{max-width:800px;margin:0 auto;padding:56px 32px 96px}
+h1,h2{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;line-height:1.15;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:2.4rem;font-weight:650;margin:0 0 .4em}
+h2{font-size:1.4rem;font-weight:600;margin:2.4em 0 .5em}
+a{color:var(--acc);text-underline-offset:3px}
+code{font:.88em "Cascadia Mono",Consolas,monospace;background:var(--grey);padding:.12em .35em;border-radius:4px;overflow-wrap:anywhere}
+li{margin:.4em 0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.soft,.meta{color:var(--soft)}
+.meta{display:flex;flex-wrap:wrap;gap:2px 24px;font-size:.93rem;margin:0}
+.meta b{color:var(--ink);font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:.92rem}
+figure{margin:1.8em 0;overflow-x:auto}
+figcaption{color:var(--soft);font-size:.93rem;margin-top:12px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;padding:12px 0}
+.question{background:var(--tint);border-radius:8px;padding:16px 20px}
+/* Diagrama de pasos */
+.flow{list-style:none;margin:0;padding:0;min-width:540px;border-top:1px solid var(--line)}
+.flow li{display:grid;grid-template-columns:190px 1fr 96px;gap:16px;align-items:center;margin:0;padding:12px;border-bottom:1px solid var(--line)}
+.flow li>code{background:none;padding:0}
+.flow .here{background:var(--tint)}
+.miss{color:var(--acc);font-weight:600}
+/* Estados de una tecla */
+.states{min-width:580px}.states th,.states td{text-align:center;padding-inline:4px}.states th:first-child{text-align:left}
+.st{display:inline-block;min-width:88px;text-align:center;padding:4px 8px;border-radius:5px;background:var(--grey);font:600 14px "Cascadia Mono",Consolas,monospace}
+.st.none{color:var(--soft)}.st.pressed{background:var(--green)}.st.held{background:var(--blue)}.st.released{background:var(--amber)}
+.informe{max-width:1080px}.informe table{font-size:.93rem;min-width:820px}.informe td:nth-child(2){min-width:210px}.informe td:nth-child(3){min-width:320px}
+@media(max-width:600px){main{padding:32px 18px 64px}h1{font-size:1.9rem}}

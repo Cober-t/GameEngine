@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informe 1.1</title><link rel="stylesheet" href="../recursos/estilo.css"></head>
+<body><main class="informe">
+<h1>Revisión 1.1 — Core, Events, Input, Window, Log, Profiler, Utils/DataFile</h1>
+<p>
+Fecha: 2026-12-22. Solo es un informe: no se ha cambiado código.
+</p>
+<p>
+<strong>Cómo se comprobó cada fallo:</strong> <em>Ejecutado</em> = reproducido con un programa de prueba externo al repo. <em>Leído</em> = se deduce del código y de quién lo llama.
+<br>
+<strong>Decisión</strong> (la rellena el usuario): <code>arreglar</code>, <code>aplazar</code> o <code>descartar</code>.
+</p>
+<h2>Graves: fallan hoy o pierden datos</h2>
+<div class="scroll"><table>
+<tr><th>#</th><th>Dónde</th><th>Qué falla y por qué</th><th>Comprobado</th><th>Decisión</th></tr>
+<tr><td>G1</td><td><code>Engine/src/Core/EngineApp.cpp:234</code></td><td><code>Input::EndFrame()</code> se llama al final de <code>ProcessEvents()</code>, antes de <code>OnImGuiRender</code> y <code>OnUpdate</code>. <code>Pressed</code> ya es <code>Held</code> y <code>Released</code> ya es <code>None</code> cuando la lógica pregunta: <code>IsKeyPressed</code>, <code>IsKeyReleased</code> y sus equivalentes de ratón y mando <strong>siempre dan false</strong> ahí. Una pulsación que empieza y acaba en el mismo frame se pierde.</td><td>Leído</td><td>arreglar (lote A)</td></tr>
+<tr><td>G2</td><td><code>Engine/src/Core/Utils.cpp:16</code></td><td><code>Random::Value</code> con <code>min</code> negativo mezcla <code>int</code> y <code>unsigned</code>: el <code>int</code> se convierte a unsigned y sale un número cercano a 4.294.967.296. <code>Value(-8, 8)</code> falla el 47 % de las veces. Lo usa <code>Game/ScriptModule/scripts/Ball.cpp:17,106</code>. Además, el generador nunca se siembra: la secuencia es igual en cada arranque.</td><td>Ejecutado</td><td></td></tr>
+<tr><td>G3</td><td><code>Engine/src/Scene/SceneSerializer.cpp:70</code> + <code>Engine/include/Core/Utils.h:30</code></td><td><code>DataFile</code> no tiene enteros de 64 bits, así que el UUID se lee con <code>GetReal()</code>. Un <code>double</code> solo tiene 53 bits exactos: 15790550996833163265 vuelve como …264. La entidad cargada no tiene el ID del archivo.</td><td>Ejecutado</td><td></td></tr>
+<tr><td>G4</td><td><code>Engine/src/Core/Utils.cpp:243-246, 355-391</code></td><td><code>DataFile</code> no conserva todos los textos al guardar y leer. Una cadena vacía desaparece (<code>HasProperty</code> da false), las comillas se pierden, un salto de línea rompe el valor y se recortan los espacios de los extremos. Afecta a tags y a <code>TextComponent</code>.</td><td>Ejecutado</td><td></td></tr>
+<tr><td>G5</td><td><code>Engine/include/Core/EngineSettings.h:54</code></td><td><code>static</code> en una cabecera crea una copia de <code>physicsSettings</code> por cada <code>.cpp</code>. <code>MenuPanel</code> edita la suya y <code>SceneSerializer</code> guarda otra: <strong>la gravedad cambiada en el editor no se guarda</strong>. Basta con <code>inline</code>.</td><td>Leído</td><td></td></tr>
+<tr><td>G6</td><td><code>Engine/include/Core/Timestep.h:15</code>, <code>EngineApp.cpp:149-154</code></td><td>El reloj arranca antes de crear la ventana, así que el primer <code>dt</code> incluye toda la carga (cerca de 1 s en <code>Engine.log</code>). Tampoco hay tope: tras un breakpoint o un parón, la lógica recibe un <code>dt</code> de varios segundos. El bucle que resta 1 actúa después de <code>Run</code>, cuando ya no sirve.</td><td>Leído</td><td>arreglar (lote A)</td></tr>
+</table></div>
+<h2>Medios: función rota o mal comportamiento en casos concretos</h2>
+<div class="scroll"><table>
+<tr><th>#</th><th>Dónde</th><th>Qué falla y por qué</th><th>Comprobado</th><th>Decisión</th></tr>
+<tr><td>M1</td><td><code>Engine/src/Core/Input.cpp:99-112</code></td><td>Nadie llama a <code>SDL_OpenGamepad</code>, y SDL3 solo envía botones y ejes de mandos abiertos. En el Editor funciona de rebote (ImGui abre el primero); en <code>Game</code> <strong>no llega nada del mando</strong>.</td><td>Leído</td><td>arreglar (lote A)</td></tr>
+<tr><td>M2</td><td><code>Engine/src/Core/Window.cpp:97-102</code></td><td><code>SetVSync</code> solo guarda el valor: la casilla VSYNC del editor no hace nada. El comentario se equivoca: <code>SDL_SetGPUSwapchainParameters</code> se puede llamar en ejecución.</td><td>Leído</td><td></td></tr>
+<tr><td>M3</td><td><code>Engine/src/Core/EngineApp.cpp:177-189</code></td><td>Si <code>ImGuiLayer</code> marca el evento como <code>Handled</code>, el bucle de capas no lo mira antes de llamar a la primera. Esa capa recibe clics y teclas que ImGui ya había capturado. Hoy no se nota porque <code>Editor::OnEvent</code> está vacío.</td><td>Leído</td><td>arreglar (lote A)</td></tr>
+<tr><td>M4</td><td><code>Engine/src/Core/EngineApp.cpp:258-286</code></td><td>Con la ventana minimizada, SDL devuelve el swapchain a <code>NULL</code> sin esperar. Nada frena el bucle y debería consumir un núcleo entero.</td><td>Leído (también en SDL), consumo sin medir</td><td>arreglar (lote A)</td></tr>
+<tr><td>M5</td><td><code>Engine/src/Core/EngineApp.cpp:11</code>, <code>Window.cpp:74-86</code></td><td><code>s_window</code> es estática y se destruye después de <code>main</code>. Su destructor escribe en el log, que también es estático y vive en otro <code>.cpp</code>: C++ no garantiza cuál muere antes. Hoy sale bien por el orden de enlazado. Hay que hacer <code>s_window.reset()</code> en <code>~EngineApp</code>.</td><td>Leído</td><td></td></tr>
+<tr><td>M6</td><td><code>Engine/src/Core/Window.cpp:47-61</code></td><td>Si fallan <code>SDL_Init</code> o <code>SDL_CreateWindow</code>, <code>Init</code> vuelve sin avisar a nadie. El motor sigue sin ventana ni <code>GraphicsDevice</code> y revienta más tarde, lejos de la causa.</td><td>Leído</td><td></td></tr>
+<tr><td>M7</td><td><code>Engine/src/Core/Project.cpp:25</code></td><td>Un <code>project.json</code> mal escrito lanza una excepción que nadie captura: el programa se cierra en vez de devolver <code>nullopt</code>. Igual con un tipo equivocado (<code>&quot;width&quot;: &quot;abc&quot;</code>).</td><td>Ejecutado (JSON cortado)</td><td></td></tr>
+<tr><td>M8</td><td><code>Engine/src/Core/Utils.cpp:61-81</code></td><td><code>DecomposeTransform</code> con escala 0 en un eje divide entre cero y la rotación sale <code>NaN</code>. Con escala negativa se pierde el signo y aparece un giro de 180°. Lo usa el gizmo (<code>ViewportPanel.cpp:362</code>).</td><td>Ejecutado</td><td></td></tr>
+<tr><td>M9</td><td><code>Engine/src/Core/Log.cpp:66, 86</code></td><td><code>s_LogMessages</code> crece sin límite y <code>GetMessages()</code> devuelve una copia entera. La consola lo pide en cada frame y copia otra vez cada mensaje: cuanto más log, más lento el editor.</td><td>Leído</td><td></td></tr>
+<tr><td>M10</td><td><code>Engine/src/Core/Utils.cpp:104</code></td><td><code>SetReal</code> y <code>SetVec*</code> usan <code>std::to_string</code>, con 6 decimales fijos: <code>1e-7</code> se guarda como <code>0.000000</code>.</td><td>Ejecutado</td><td></td></tr>
+</table></div>
+<h2>Latentes: hoy no saltan, pero son trampas</h2>
+<div class="scroll"><table>
+<tr><th>#</th><th>Dónde</th><th>Qué falla y por qué</th><th>Comprobado</th><th>Decisión</th></tr>
+<tr><td>L1</td><td><code>Engine/src/Core/LayerStack.cpp:35-47</code></td><td><code>PopLayer</code> busca hasta <code>m_Layers.end()</code> pero compara con el final de las capas normales. Si la capa no está y hay overlays, desreferencia <code>end()</code>. Hoy nadie llama a <code>PopLayer</code>.</td><td>Ejecutado (aborta)</td><td></td></tr>
+<tr><td>L2</td><td><code>Engine/src/Core/Utils.cpp:404-405</code></td><td>Una <code>}</code> de más en una escena vacía la pila, y la siguiente propiedad usa <code>top()</code> sobre una pila vacía.</td><td>Ejecutado (aborta)</td><td></td></tr>
+<tr><td>L3</td><td><code>Engine/include/Core/Utils.h:48-56</code></td><td><code>operator[]</code> devuelve una referencia dentro de un <code>std::vector</code>. Al añadir otra propiedad al mismo nodo, el vector puede moverse y la referencia queda colgando.</td><td>Ejecutado</td><td></td></tr>
+<tr><td>L4</td><td><code>Engine/src/Core/Utils.cpp:189-192</code></td><td><code>GetProperty(&quot;a.b&quot;)</code> devuelve <code>a</code> cuando <code>a</code> no existe: el valor se escribe en el nodo equivocado.</td><td>Ejecutado</td><td></td></tr>
+<tr><td>L5</td><td><code>Engine/include/Events/SDLEventTranslator.h:20-27</code></td><td>Falta un <code>break</code>: cerrar una ventana que no sea la principal se convierte en «minimizada» y deja de dibujar. Los demás eventos de ventana tampoco miran el <code>windowID</code>. Saltará al activar los viewports de ImGui.</td><td>Leído</td><td></td></tr>
+<tr><td>L6</td><td><code>Engine/include/Events/SDLEventTranslator.h:14</code></td><td>Función definida en una cabecera sin <code>inline</code>: si la incluye un segundo <code>.cpp</code>, error de enlazado.</td><td>Leído</td><td></td></tr>
+<tr><td>L7</td><td><code>Engine/include/Core/Core.h:22-23</code></td><td><code>CB_API</code> está vacía y el motor es una lib estática. Una DLL de scripts que enlace <code>Engine.lib</code> tendrá <strong>su propia copia</strong> de <code>Input</code>, <code>Log</code> y <code>EngineApp::s_Instance</code>, siempre vacías. Hay que resolverlo en la 2.7.</td><td>Leído</td><td></td></tr>
+<tr><td>L8</td><td><code>Engine/include/Core/Core.h:43</code></td><td><code>timer##__LINE__</code> no expande <code>__LINE__</code>: la variable se llama literalmente <code>timer__LINE__</code>. Dos <code>CB_PROFILE_*</code> en el mismo ámbito no compilan.</td><td>Leído</td><td></td></tr>
+<tr><td>L9</td><td><code>Engine/include/Core/Log.h:77-88</code></td><td>Cada macro son dos sentencias. En un <code>if</code> sin llaves, la segunda se ejecuta siempre; con un <code>else</code> detrás, no compila.</td><td>Leído</td><td></td></tr>
+<tr><td>L10</td><td><code>Engine/src/Core/Log.cpp:26, 43-68</code></td><td><code>FormatMessages</code> toca un vector global sin mutex y usa un sink <code>_st</code> (un solo hilo). Registrar desde otro hilo es una carrera de datos. Importa para el MCP (Fase 6).</td><td>Leído</td><td></td></tr>
+<tr><td>L11</td><td><code>Engine/include/Core/Profiler.h:40-66</code></td><td><code>GetStats</code> y <code>DumpProfileStatsToLog</code> leen sin el mutex que sí usa <code>Record</code>.</td><td>Leído</td><td></td></tr>
+</table></div>
+<h2>Limpieza: no son fallos de ejecución</h2>
+<ul>
+<li><code>Engine/src/Core/main.cpp:19-22</code>: fuga a propósito (<code>new int(42)</code>) que ensucia todos los informes de memoria. <code>:31</code> vuelca las fugas con los estáticos todavía vivos y da falsos positivos; <code>_CRTDBG_LEAK_CHECK_DF</code> ya las vuelca al salir.</li>
+<li><code>Engine/include/Core/Settings.h</code>: no lo incluye nadie y comparte include guard con <code>EngineSettings.h</code>.</li>
+<li><code>Timestep</code>: <code>GetUpdates()</code> siempre vale 0 en marcha normal y <code>SetLimitFPS</code> no limita nada (nadie lo lee).</li>
+<li><code>Timestep.h:32</code>: el tiempo pasa por <code>float</code> y milisegundos enteros. Tras varias horas pierde precisión. <code>SDL_GetTicksNS()</code> lo evita.</li>
+<li><code>Input</code>: <code>OldState</code> y <code>HatStates</code> no se usan y el nombre del mando siempre es «Gamepad».</li>
+</ul>
+<h2>Visto de paso, para la 1.3</h2>
+<ul>
+<li><code>SceneSerializer.cpp:62, 69</code>: <code>loader</code> es una referencia, así que <code>loader = …</code> no la redirige: <strong>copia</strong> cada entidad encima del nodo <code>Settings</code>.</li>
+<li><code>SceneSerializer.cpp:568</code>: los prefabs se leen de <code>assets/scripts/</code> relativo al directorio actual, pero se guardan relativos al proyecto.</li>
+</ul>
+<h2>Lotes propuestos (1.5+)</h2>
+<div class="scroll"><table>
+<tr><th>Lote</th><th>Fallos</th><th>Quién escribe</th><th>Qué se aprende</th></tr>
+<tr><td>A. Bucle y entrada</td><td>G1, G6, M1, M3, M4</td><td>Usuario</td><td>Orden de un frame, delta time, estados de entrada</td></tr>
+<tr><td>B. DataFile y escenas</td><td>G3, G4, M10, L2, L3, L4</td><td>Usuario</td><td>Serialización, precisión numérica, invalidación de referencias</td></tr>
+<tr><td>C. Vida de los objetos</td><td>G5, M5, M6, M7, L1</td><td>Usuario</td><td><code>static</code> frente a <code>inline</code>, orden de destrucción, gestión de errores</td></tr>
+<tr><td>D. Matemáticas</td><td>G2, M8</td><td>Usuario</td><td>Conversión signed/unsigned, descomponer matrices</td></tr>
+<tr><td>E. Mecánico</td><td>M2, M9, L5, L6, L8, L9, L10, L11 y limpieza</td><td>Claude, con revisión</td><td>—</td></tr>
+</table></div>
+<p>
+L7 se queda en la 2.7.
+</p>
+</main></body></html>

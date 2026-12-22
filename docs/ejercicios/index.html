@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cober Engine</title><link rel="stylesheet" href="recursos/estilo.css">
+<style>
+html,body{height:100%}
+body{display:grid;grid-template-columns:340px minmax(0,1fr)}
+aside{background:var(--side);overflow-y:auto;padding:32px 16px 40px}
+aside h1{font-size:1.45rem;margin:0 12px 1.2em}
+aside h2,aside summary{font:600 .9rem "Segoe UI Variable Text","Segoe UI",sans-serif;letter-spacing:0;color:var(--soft);margin:1.9em 12px .4em}
+aside details{border:0}aside summary{padding:6px 0}
+aside a{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:8px 12px;border-radius:7px;color:var(--ink);text-decoration:none;font-size:.95rem;line-height:1.4}
+aside a span{color:var(--soft)}
+aside a:hover{background:var(--grey)}
+aside a[aria-current]{background:var(--acc);color:var(--bg)}aside a[aria-current] span{color:inherit}
+#panel{overflow:hidden;height:100%}
+#panel iframe{display:block;border:0;width:100%;height:100%}
+#panel main{height:100%;overflow-y:auto;max-width:none}#panel main>*{max-width:736px;margin-inline:auto}
+@media(max-width:800px){body{display:block}aside{padding-block:20px}#panel{height:100vh}}
+</style></head>
+<body>
+<aside><h1>Cober Engine</h1><nav id="lista"></nav></aside>
+<div id="panel"></div>
+<script src="indice.js"></script>
+<script>{
+const el = (tag, text, props) => Object.assign(document.createElement(tag), { textContent: text ?? "" }, props);
+const enlace = (id, corto, titulo) => { const a = el("a", "", { href: "#" + encodeURIComponent(id) }); a.dataset.id = id; a.append(el("span", corto), el("div", titulo)); return a; };
+for (const [estado, nombre] of [["en-curso", "En curso"], ["proxima", "Próximas"], ["pendiente", "Pendientes"], ["completada", "Completadas"]]) {
+  const enlaces = TAREAS.filter(t => t.estado === estado).map(t => enlace(t.id, t.id, t.titulo));
+  if (!enlaces.length) continue;
+  if (estado === "completada") { const d = el("details"); d.append(el("summary", `${nombre} (${enlaces.length})`), ...enlaces); lista.append(d); }
+  else lista.append(el("h2", nombre), ...enlaces);
+}
+lista.append(el("h2", "Para más adelante"), enlace("ideas", "Ideas", IDEAS.length ? `${IDEAS.length} apuntadas` : "Ninguna todavía"));
+
+const puntos = xs => { const ul = el("ul"); ul.append(...xs.map(x => el("li", x))); return ul; };
+const mostrar = () => {
+  const actual = TAREAS.find(t => t.estado === "en-curso") ?? TAREAS[0];
+  const id = decodeURIComponent(location.hash.slice(1)) || actual.id;
+  const t = TAREAS.find(t => t.id === id) ?? actual;
+  const activo = id === "ideas" ? "ideas" : t.id;
+  for (const a of lista.querySelectorAll("a")) {
+    if (a.dataset.id === activo) { a.setAttribute("aria-current", "page"); const d = a.closest("details"); if (d) d.open = true; }
+    else a.removeAttribute("aria-current");
+  }
+  if (activo !== "ideas" && t.archivo) return panel.replaceChildren(el("iframe", "", { src: t.archivo, title: t.titulo }));
+  const m = el("main");
+  if (activo === "ideas") {
+    m.append(el("h1", "Ideas"), IDEAS.length
+      ? puntos(IDEAS.map(i => `${i.texto} (${i.fecha}${i.destino ? `, pasó a ${i.destino}` : ""})`))
+      : el("p", "Todavía no hay ninguna. Dile a Claude «apunta esta idea» y aparecerá aquí."));
+  } else {
+    m.append(el("h1", t.titulo), el("p", [t.id, t.fase, t.fecha && `terminada el ${t.fecha}`].filter(Boolean).join(", "), { className: "soft" }));
+    if (t.detalle) m.append(puntos(t.detalle));
+    if (t.estado === "proxima" || t.estado === "pendiente") m.append(el("p", "El enunciado se prepara cuando llegue su turno.", { className: "soft" }));
+  }
+  panel.replaceChildren(m);
+};
+addEventListener("hashchange", mostrar);
+mostrar();
+}</script>
+</body></html>

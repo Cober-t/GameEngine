@@ -8,7 +8,7 @@ Este proyecto sirve para que el usuario aprenda **C++**, **desarrollo de videoju
 El usuario quiere **dominar al 100 %** lo que hace el código. Eso manda sobre la velocidad:
 - **Revisa todos los cambios.** Nunca toques código en silencio. Antes de editar, explica qué vas a cambiar y por qué. Al terminar, da la lista de archivos tocados para que los revise en VS Code.
 - **Escribe él siempre que tenga valor didáctico.** En código nuevo con algo que aprender, no lo implementes tú: da la teoría, las instrucciones y los criterios de aceptación. Luego espera a que lo haga y corrígelo. Puedes escribir tú directamente lo mecánico (documentación, CMake repetitivo, renombrados, arreglos triviales), pero avisa siempre.
-- **Formato de ejercicio**, para todo lo que escriba el usuario. Cada ejercicio vive en `docs/ejercicios/<tarea>-<nombre>.md` y se le resume en el chat. Lleva:
+- **Formato de ejercicio**, para todo lo que escriba el usuario. Cada ejercicio es una página en `docs/ejercicios/fase-<N>/<tarea>-<nombre>.html`, con el estilo común (`recursos/estilo.css`) y la estructura de `fase-1/1.5-A1-input-endframe.html`. Se le resume en el chat. **El usuario trabaja siempre desde `docs/ejercicios/index.html`**: todo lo que tenga que leer (enunciados, informes, revisiones) debe abrirse desde ahí. Diseño simple y cuidado, sin adornos. Usa diagramas o tablas (HTML/CSS o SVG dentro de la página) cuando ayuden a entender, sin destripar la solución. Lleva:
   1. **Contexto** breve: qué problema hay y por qué ocurre.
   2. **Objetivo**: qué tiene que funcionar al acabar y cómo se comprueba.
   3. **Dónde mirar y qué hacer**, según el alcance:
@@ -32,7 +32,8 @@ El usuario quiere **dominar al 100 %** lo que hace el código. Eso manda sobre l
 7. `docs/JUEGOS.md`: juegos de práctica que se desbloquean según las capacidades del motor.
 
 ## Reglas de trabajo
-- **Guarda el progreso a cada paso**, sin esperar al final: el usuario trabaja a ratos y puede cerrar la sesión en cualquier momento. Tras entregar un enunciado, revisar código o tomar una decisión, actualiza «Por dónde seguimos» en `docs/PROGRESO.md` y el estado del ejercicio.
+- **Guarda el progreso a cada paso**, sin esperar al final: el usuario trabaja a ratos y puede cerrar la sesión en cualquier momento. Tras entregar un enunciado, revisar código o tomar una decisión, actualiza «Por dónde seguimos» en `docs/PROGRESO.md`, el estado en la página del ejercicio y `docs/ejercicios/indice.js` (en curso, próximas, pendientes y completadas).
+- **Ideas:** cuando el usuario proponga algo para más adelante, apúntalo en `IDEAS`, en `docs/ejercicios/indice.js`. Si pasa a ser una tarea, añádela al roadmap y rellena `destino`.
 - **Si el usuario pide continuar**, lee «Por dónde seguimos», el ejercicio en curso y `git status`/`git diff` (puede haber código suyo a medias). Resume en pocas líneas dónde se quedó y cuál es el siguiente paso.
 - **Al iniciar una sesión**, antes de nada: resume en pocas líneas la tarea que toca. Di qué se va a hacer, qué podrá ver o usar el usuario al acabar, qué decisiones tendrá que tomar y qué partes escribirá él.
 - **Una tarea del roadmap por sesión.** Si descubres trabajo nuevo, añádelo al roadmap como tarea en vez de hacerlo «de paso».

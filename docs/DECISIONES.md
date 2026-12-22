@@ -29,3 +29,7 @@ Formato: número, fecha, decisión, motivo. Para cambiar una decisión se abre o
 ## ADR-007 — Ejercicios guiados propios, sin plugin externo (2026-12-22)
 **Decisión:** el trabajo del usuario se plantea como ejercicios guardados en `docs/ejercicios/`, con el formato y el ciclo de revisión de `CLAUDE.md`. El progreso se guarda a cada paso en `docs/PROGRESO.md`. No se instala ninguna herramienta.
 **Motivo:** poder retomar el trabajo en cualquier rato libre. Se miraron el estilo *Learning* de Claude Code y las skills `mentor` (iangregsondev), `teach` (mattpocock), `learn-skills` (Ic3b3rg) y BodhiKit. Ninguna combina el roadmap propio, los libros y la revisión del código del motor. Se adoptan sus mejores ideas: pistas antes que soluciones, un paso cada vez, pistas plegadas y estado en archivos.
+
+## ADR-008 — Ejercicios en HTML con índice (2026-12-22)
+**Decisión:** cada ejercicio es una página HTML en `docs/ejercicios/fase-<N>/`. `docs/ejercicios/index.html` muestra las tareas y las ideas a partir de `indice.js`. Es el único punto de entrada del usuario: enunciados e informes se abren dentro de él. Diseño sobrio, sin ilustraciones ni efectos. Todo se abre con doble clic, sin servidor ni dependencias. El detalle de las tareas sigue en `docs/ROADMAP.md`.
+**Motivo:** el usuario quiere explicaciones visuales y un historial ordenado aunque crezca.
