@@ -35,6 +35,7 @@ El usuario quiere **dominar al 100 %** lo que hace el código. Eso manda sobre l
 - Si tomas una decisión de arquitectura relevante, añade una entrada a `docs/DECISIONES.md`.
 - Idioma: la documentación y las explicaciones van en **español**. El código, los identificadores, los comentarios del código y los commits, en **inglés**.
 - **No subas ni fusiones ramas sin que el usuario lo pida.**
+- **Nunca generes nada artístico.** Ni imágenes, sprites, texturas, iconos, fuentes, modelos 3D, animaciones, música, efectos de sonido ni ningún otro archivo gráfico o de audio, tampoco provisionales. Los assets los hace el usuario y son parte del desarrollo de cada juego. Si una tarea necesita un asset, para y pídeselo, o deja indicada la ruta y el formato que espera el código. Los shaders y el código de render no cuentan como arte.
 - **Nunca subas a git libros ni documentos** (`*.pdf`, `*.epub`, `*.mobi`, `*.djvu`…). Están en la raíz como material de estudio y los ignora `.gitignore`.
 - `Launcher/` es una herramienta del flujo de trabajo (lanzador de proyectos con PySide6), **no forma parte del motor**. Solo se toca si una tarea lo pide.
 - Hay mucho código comentado, restos de la migración desde OpenGL. No lo borres sin preguntar: a veces es la referencia de lo que falta por migrar.

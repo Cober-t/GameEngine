@@ -8,6 +8,8 @@ Hay juegos pequeños que se hacen **con el motor** a medida que cada capacidad e
 
 **Regla:** son **diseños propios inspirados en un género o mecánica**, no recreaciones de juegos existentes. No se copian nombres, personajes, arte, música ni niveles. Antes de empezar cada juego se escribe un mini documento de diseño: un párrafo, la mecánica principal, un giro propio y su alcance.
 
+**Assets:** todo el arte, el audio y los archivos gráficos los crea el usuario como parte del desarrollo de cada juego. Claude no genera ninguno (ADR-006). En el mini documento de diseño se apunta qué assets hacen falta.
+
 **Cuándo proponerlos:** al cerrar una tarea que desbloquea los requisitos de un juego de esta lista, Claude lo propone como posible siguiente tarea. Cada juego es una tarea (o varias) del roadmap, con su verificación. En cuanto exista el módulo MCP (Fase 6), incluye una sesión de testeo intensivo y un informe.
 
 ---

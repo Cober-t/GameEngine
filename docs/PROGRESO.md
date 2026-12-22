@@ -14,3 +14,4 @@
 - Verificación: `cmake --build build --target Editor Game --config Debug` sin errores.
 - Añadida la **Fase 6 — Módulo MCP** al roadmap (ADR-005), más su mención en `CLAUDE.md` y en `Engine/Engine.md`.
 - Añadidos `docs/JUEGOS.md` (juegos de práctica según capacidades, con CS50 como teoría) y la **Fase 7** (planificar el futuro del motor, última tarea).
+- Regla: Claude no genera arte ni audio (ADR-006, `CLAUDE.md`, `docs/JUEGOS.md`).
