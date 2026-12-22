@@ -11,11 +11,16 @@ En cada tarea se indica **quién escribe**: *Claude* (mecánico, el usuario revi
 
 ## Fase 1 — Revisión de errores del código
 El objetivo es encontrar fallos reales (bugs, fugas de memoria, comportamiento indefinido y código muerto peligroso) **antes** de reorganizar y migrar. El Launcher queda fuera.
-- [ ] **1.1** Informe de revisión: Core, Events, Input, Window, Log, Profiler, Utils/DataFile. Se entrega una lista ordenada por gravedad, con archivo:línea, qué falla y por qué. *Claude informa, el usuario decide qué se arregla.*
+- [x] **1.1** Informe de revisión: Core, Events, Input, Window, Log, Profiler, Utils/DataFile. Se entrega una lista ordenada por gravedad, con archivo:línea, qué falla y por qué. *Claude informa, el usuario decide qué se arregla.* Informe: `docs/REVISION-1.1.md`.
 - [ ] **1.2** Informe de revisión: Render (GraphicsDevice, Buffer, Texture, TextureArray, Shader, Framebuffer, Primitives, Camera). *Ídem.*
 - [ ] **1.3** Informe de revisión: Scene, ECS, Components, SceneSerializer, Systems, Physics2D, NativeScripting, Audio. *Ídem.*
 - [ ] **1.4** Informe de revisión: Editor (EditorLayer y paneles) y Game. *Ídem.*
-- [ ] **1.5+** Corrección de los fallos aceptados, por lotes pequeños (una sesión por lote). *Usuario o Mixto, según el fallo.*
+- [~] **1.5+** Corrección de los fallos aceptados, por lotes pequeños (una sesión por lote). *Usuario o Mixto, según el fallo.*
+  - [~] **1.5-A** Bucle y entrada, un ejercicio por fallo: **A1** (G1, en curso), **A2** (G6), **A3** (M3), **A4** (M4), **A5** (M1). *Usuario.*
+  - [ ] **1.5-B** DataFile y escenas: G3, G4, M10, L2, L3, L4. *Usuario.*
+  - [ ] **1.5-C** Vida de los objetos y errores: G5, M5, M6, M7, L1. *Usuario.*
+  - [ ] **1.5-D** Matemáticas: G2, M8. *Usuario.*
+  - [ ] **1.5-E** Arreglos mecánicos: M2, M9, L5, L6, L8, L9, L10, L11 y limpieza. *Claude, el usuario revisa.*
 
 Hallazgos ya vistos al documentar (sin confirmar; se revisan en la 1.x correspondiente):
 - `Core/Settings.h` no se incluye en ningún sitio (es código muerto) y comparte el include guard `SETTING_H` con `Core/EngineSettings.h`.

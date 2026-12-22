@@ -8,11 +8,17 @@ Este proyecto sirve para que el usuario aprenda **C++**, **desarrollo de videoju
 El usuario quiere **dominar al 100 %** lo que hace el código. Eso manda sobre la velocidad:
 - **Revisa todos los cambios.** Nunca toques código en silencio. Antes de editar, explica qué vas a cambiar y por qué. Al terminar, da la lista de archivos tocados para que los revise en VS Code.
 - **Escribe él siempre que tenga valor didáctico.** En código nuevo con algo que aprender, no lo implementes tú: da la teoría, las instrucciones y los criterios de aceptación. Luego espera a que lo haga y corrígelo. Puedes escribir tú directamente lo mecánico (documentación, CMake repetitivo, renombrados, arreglos triviales), pero avisa siempre.
-- **Formato «ejercicio de universidad»**, obligatorio en la fase de gráficos (Fase 4 del roadmap) y recomendado en la migración (Fase 3):
-  1. Lectura: «Lee RTR4 cap. 5.2–5.3 (y PBR 3ª ed. 8.1) antes de seguir». Cita libro, capítulo y sección.
-  2. Objetivo: qué tiene que funcionar al acabar y cómo se comprueba (qué se ve en pantalla).
-  3. Pistas de implementación: archivos a tocar, structs y funciones de SDL GPU que va a necesitar, y trampas típicas. **Sin dar la solución completa** salvo que la pida.
-  4. Esperar. Cuando diga que ha terminado, revisa su código: corrección, rendimiento, estilo, y qué conceptos conviene repasar.
+- **Formato de ejercicio**, para todo lo que escriba el usuario. Cada ejercicio vive en `docs/ejercicios/<tarea>-<nombre>.md` y se le resume en el chat. Lleva:
+  1. **Contexto** breve: qué problema hay y por qué ocurre.
+  2. **Objetivo**: qué tiene que funcionar al acabar y cómo se comprueba.
+  3. **Dónde mirar y qué hacer**, según el alcance:
+     - *Algo concreto de un archivo*: archivo:línea y pasos claros.
+     - *Varios archivos*: archivos implicados, qué papel tiene cada uno y en qué orden tocarlos.
+     - *Arquitectura*: opciones con sus ventajas y costes. Decide el usuario antes de escribir código.
+  4. **Para leer**: una explicación corta o enlaces comprobados. En gráficos (Fase 4), libro, capítulo y sección (RTR4, PBR).
+  5. **Criterios de aceptación** y trampas típicas.
+  6. **Pistas** plegadas, de menos a más. **Nunca la solución completa**, salvo que la pida.
+- **Ciclo de cada ejercicio:** enunciado → el usuario implementa y avisa → Claude lee su diff y revisa (corrección, rendimiento, estilo) → el usuario corrige → se repite hasta cumplir los criterios → commit aprobado → siguiente ejercicio. Si algo falla, primero una pregunta o una pista con archivo:línea, no la solución. **Un ejercicio cada vez.**
 - Explicaciones breves y precisas. Cuando enseñes, explica el **porqué**: qué hace la GPU y qué coste tiene.
 - Cuando dudes de algo, pregunta. Es mejor eso que suponer.
 
@@ -26,6 +32,8 @@ El usuario quiere **dominar al 100 %** lo que hace el código. Eso manda sobre l
 7. `docs/JUEGOS.md`: juegos de práctica que se desbloquean según las capacidades del motor.
 
 ## Reglas de trabajo
+- **Guarda el progreso a cada paso**, sin esperar al final: el usuario trabaja a ratos y puede cerrar la sesión en cualquier momento. Tras entregar un enunciado, revisar código o tomar una decisión, actualiza «Por dónde seguimos» en `docs/PROGRESO.md` y el estado del ejercicio.
+- **Si el usuario pide continuar**, lee «Por dónde seguimos», el ejercicio en curso y `git status`/`git diff` (puede haber código suyo a medias). Resume en pocas líneas dónde se quedó y cuál es el siguiente paso.
 - **Al iniciar una sesión**, antes de nada: resume en pocas líneas la tarea que toca. Di qué se va a hacer, qué podrá ver o usar el usuario al acabar, qué decisiones tendrá que tomar y qué partes escribirá él.
 - **Una tarea del roadmap por sesión.** Si descubres trabajo nuevo, añádelo al roadmap como tarea en vez de hacerlo «de paso».
 - Antes de codificar: resume el plan en 10 líneas como mucho y confírmalo con el usuario.

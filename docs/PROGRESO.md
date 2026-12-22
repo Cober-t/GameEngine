@@ -1,12 +1,24 @@
 # Progreso
 
+## Por dónde seguimos
+- **Tarea:** 1.5-A, corregir los fallos del bucle y la entrada.
+- **Ejercicio en curso:** `docs/ejercicios/1.5-A1-input-endframe.md`.
+- **Último paso hecho:** enunciado entregado.
+- **Siguiente paso:** el usuario lo implementa y avisa; después, Claude revisa su diff.
+- **Por confirmar:** los lotes B–E de `docs/REVISION-1.1.md`, cuando toque cada uno.
+
 ## Estado actual (2026-12-22)
 - Rama de trabajo: `modernGraphics`. `main` conserva el backend OpenGL, que es la referencia de paridad.
 - El Editor y el Game compilan en Debug con SDL3 GPU (Vulkan). El último commit es `49367f3`: «Editor and Game working with vulkan (sdl3 gpu)».
-- Siguiente tarea propuesta: **1.1** (revisión de Core/Events/Input…).
-- Cambios locales del usuario que no son de Claude y siguen sin commit: logs de destrucción de texturas en `EngineApp.cpp`, un comentario quitado en `Framebuffer.cpp`, `Editor/Engine.log`, `Editor/imgui.ini` y el submódulo `libraries/imgui` con cambios.
+- El submódulo `libraries/imgui` tiene un cambio local de estilo (llaves en `imgui_impl_sdlgpu3.cpp`). No se puede subir porque su remoto es el repositorio oficial. Se oculta de `git status` con `git config submodule.libraries/imgui.ignore dirty` (solo en este equipo).
 
 ## Bitácora
+
+### 2026-12-22 — Tarea 1.1: informe de revisión de Core/Events/Input/Window/Log/Profiler/Utils
+- Informe en `docs/REVISION-1.1.md`: 6 fallos graves, 10 medios, 11 latentes y una lista de limpieza, con una propuesta de lotes para la 1.5+.
+- No se ha cambiado código, así que no se ha compilado el Editor ni el Game. Parte de los fallos se reprodujo con un programa de prueba fuera del repo.
+- Nuevo formato de ejercicios y guardado del progreso a cada paso (ADR-007, `CLAUDE.md`).
+- Se empieza por el lote A. Entregado el enunciado del ejercicio 1.5-A1.
 
 ### 2026-12-22 — Tarea 0.1: preparar el proyecto para trabajar con Claude
 - Creados `CLAUDE.md`, `docs/ROADMAP.md`, `docs/PROGRESO.md`, `docs/DECISIONES.md`, `Engine/Engine.md`, `Editor/Editor.md` y `setup/SETUP.md`.

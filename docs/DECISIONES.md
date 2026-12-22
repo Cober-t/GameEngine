@@ -25,3 +25,7 @@ Formato: número, fecha, decisión, motivo. Para cambiar una decisión se abre o
 ## ADR-006 — Claude no genera arte, audio ni efectos para los juegos (2026-12-22)
 **Decisión:** salvo que el usuario lo pida expresamente, Claude nunca crea assets: imágenes, sprites, texturas, iconos, fuentes, modelos 3D, animaciones, música ni efectos de sonido, tampoco provisionales. Los hace o los da el usuario como parte del desarrollo de cada juego. Los shaders y efectos visuales hechos por código solo se generan para pruebas internas y testeo del motor, nunca como parte de un videojuego salvo petición expresa.
 **Motivo:** el arte, el audio y el aspecto visual de los juegos son parte del aprendizaje y de la autoría del usuario.
+
+## ADR-007 — Ejercicios guiados propios, sin plugin externo (2026-12-22)
+**Decisión:** el trabajo del usuario se plantea como ejercicios guardados en `docs/ejercicios/`, con el formato y el ciclo de revisión de `CLAUDE.md`. El progreso se guarda a cada paso en `docs/PROGRESO.md`. No se instala ninguna herramienta.
+**Motivo:** poder retomar el trabajo en cualquier rato libre. Se miraron el estilo *Learning* de Claude Code y las skills `mentor` (iangregsondev), `teach` (mattpocock), `learn-skills` (Ic3b3rg) y BodhiKit. Ninguna combina el roadmap propio, los libros y la revisión del código del motor. Se adoptan sus mejores ideas: pistas antes que soluciones, un paso cada vez, pistas plegadas y estado en archivos.
