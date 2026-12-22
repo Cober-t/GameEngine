@@ -1,29 +1,49 @@
-[2026-07-17 11:35:05.311] [APP] [info] [EditorApp.cpp:47] Editor Constructor!
-[2026-07-17 11:35:05.312] [ENGINE] [info] [EngineApp.cpp:18] EngineApp Constructor!
-[2026-07-17 11:35:05.313] [ENGINE] [info] [PathService.cpp:11] Project Root: C:\Users\JorgePC\Documents\GameEngine\Editor
-[2026-07-17 11:35:05.313] [ENGINE] [info] [PathService.cpp:12] Assets Root: C:\Users\JorgePC\Documents\GameEngine\Editor\assets
-[2026-07-17 11:35:05.313] [ENGINE] [info] [Timestep.h:18] Created Timer
-[2026-07-17 11:35:05.313] [ENGINE] [info] [Window.cpp:45] Creating window Cober (1280, 720)
-[2026-07-17 11:35:06.160] [ENGINE] [info] [GraphicsDevice.cpp:57] SDL_GPU backend selected: vulkan
-[2026-07-17 11:35:06.160] [ENGINE] [info] [GraphicsDevice.cpp:65]   GPU: NVIDIA GeForce RTX 4060 Laptop GPU | Driver: NVIDIA v595.79.0.0
-[2026-07-17 11:35:06.162] [ENGINE] [info] [Window.cpp:22] Window Created
-[2026-07-17 11:35:06.165] [ENGINE] [info] [Shader.cpp:121] Shader 'Quad': fragmentSamplerCount=1, vertexUniformCount=1, fragUniformCount=0
-[2026-07-17 11:35:06.166] [ENGINE] [info] [Shader.cpp:386] Loaded pre-compiled shader Quad .vert
-[2026-07-17 11:35:06.166] [ENGINE] [info] [Shader.cpp:386] Loaded pre-compiled shader Quad .frag
-[2026-07-17 11:35:06.167] [ENGINE] [info] [Shader.cpp:121] Shader 'Line': fragmentSamplerCount=0, vertexUniformCount=1, fragUniformCount=0
-[2026-07-17 11:35:06.168] [ENGINE] [info] [Shader.cpp:386] Loaded pre-compiled shader Line .vert
-[2026-07-17 11:35:06.168] [ENGINE] [info] [Shader.cpp:386] Loaded pre-compiled shader Line .frag
-[2026-07-17 11:35:06.170] [ENGINE] [info] [Shader.cpp:121] Shader 'Circle': fragmentSamplerCount=0, vertexUniformCount=1, fragUniformCount=0
-[2026-07-17 11:35:06.170] [ENGINE] [info] [Shader.cpp:386] Loaded pre-compiled shader Circle .vert
-[2026-07-17 11:35:06.171] [ENGINE] [info] [Shader.cpp:386] Loaded pre-compiled shader Circle .frag
-[2026-07-17 11:35:06.171] [APP] [info] [EditorCamera.cpp:44] Editor Camera Created!!
-[2026-07-17 11:35:06.192] [APP] [info] [Scene.cpp:26] Scene Created!!
-[2026-07-17 11:35:06.193] [APP] [info] [Scene.cpp:219] Created entity with ID 15790550996833163264 and name Entity0
-[2026-07-17 11:35:06.193] [APP] [info] [Scene.cpp:219] Created entity with ID 17731108172934002688 and name Entity1
-[2026-07-17 11:35:06.194] [APP] [info] [CameraSystem.cpp:9] Camera System Added to Registry!!
-[2026-07-17 11:35:06.194] [APP] [info] [RenderSystem.cpp:13] Render System Added to Registry!!
-[2026-07-17 11:35:06.194] [APP] [info] [ParticleSystem.cpp:15] Particle System Added to Registry!!
-[2026-07-17 11:35:06.194] [APP] [info] [EditorCamera.cpp:44] Editor Camera Created!!
-[2026-07-17 11:35:06.194] [APP] [info] [CameraSystem.cpp:45] Camera System Started!!
-[2026-07-17 11:35:06.195] [APP] [info] [RenderSystem.cpp:27] Render System Started!!
-[2026-07-17 11:35:06.195] [APP] [info] [ParticleSystem.cpp:38] Particle System Started!!
+[2026-07-18 23:13:19.019] [APP] [info] [EditorApp.cpp:47] Editor Constructor!
+[2026-07-18 23:13:19.019] [ENGINE] [info] [EngineApp.cpp:20] EngineApp Constructor!
+[2026-07-18 23:13:19.020] [ENGINE] [info] [PathService.cpp:11] Project Root: C:\Users\JorgePC\Documents\GameEngine\Editor
+[2026-07-18 23:13:19.020] [ENGINE] [info] [PathService.cpp:12] Assets Root: C:\Users\JorgePC\Documents\GameEngine\Editor\assets
+[2026-07-18 23:13:19.021] [ENGINE] [info] [Timestep.h:18] Created Timer
+[2026-07-18 23:13:19.021] [ENGINE] [info] [Window.cpp:45] Creating window Cober (1280, 720)
+[2026-07-18 23:13:19.999] [ENGINE] [info] [GraphicsDevice.cpp:57] SDL_GPU backend selected: vulkan
+[2026-07-18 23:13:19.999] [ENGINE] [info] [GraphicsDevice.cpp:65]   GPU: NVIDIA GeForce RTX 4060 Laptop GPU | Driver: NVIDIA v595.79.0.0
+[2026-07-18 23:13:20.001] [ENGINE] [info] [Window.cpp:22] Window Created
+[2026-07-18 23:13:20.004] [ENGINE] [info] [Shader.cpp:121] Shader 'Quad': fragmentSamplerCount=1, vertexUniformCount=1, fragUniformCount=0
+[2026-07-18 23:13:20.005] [ENGINE] [info] [Shader.cpp:386] Loaded pre-compiled shader Quad .vert
+[2026-07-18 23:13:20.006] [ENGINE] [info] [Shader.cpp:386] Loaded pre-compiled shader Quad .frag
+[2026-07-18 23:13:20.008] [ENGINE] [info] [Shader.cpp:121] Shader 'Line': fragmentSamplerCount=0, vertexUniformCount=1, fragUniformCount=0
+[2026-07-18 23:13:20.008] [ENGINE] [info] [Shader.cpp:386] Loaded pre-compiled shader Line .vert
+[2026-07-18 23:13:20.009] [ENGINE] [info] [Shader.cpp:386] Loaded pre-compiled shader Line .frag
+[2026-07-18 23:13:20.012] [ENGINE] [info] [Shader.cpp:121] Shader 'Circle': fragmentSamplerCount=0, vertexUniformCount=1, fragUniformCount=0
+[2026-07-18 23:13:20.013] [ENGINE] [info] [Shader.cpp:386] Loaded pre-compiled shader Circle .vert
+[2026-07-18 23:13:20.013] [ENGINE] [info] [Shader.cpp:386] Loaded pre-compiled shader Circle .frag
+[2026-07-18 23:13:20.013] [APP] [info] [EditorCamera.cpp:48] Editor Camera Created!!
+[2026-07-18 23:13:20.042] [APP] [info] [Scene.cpp:26] Scene Created!!
+[2026-07-18 23:13:20.043] [APP] [info] [Scene.cpp:219] Created entity with ID 15790550996833163264 and name Entity0
+[2026-07-18 23:13:20.043] [APP] [info] [Scene.cpp:219] Created entity with ID 17731108172934002688 and name Entity1
+[2026-07-18 23:13:20.044] [APP] [info] [CameraSystem.cpp:9] Camera System Added to Registry!!
+[2026-07-18 23:13:20.044] [APP] [info] [RenderSystem.cpp:13] Render System Added to Registry!!
+[2026-07-18 23:13:20.044] [APP] [info] [ParticleSystem.cpp:15] Particle System Added to Registry!!
+[2026-07-18 23:13:20.044] [APP] [info] [EditorCamera.cpp:48] Editor Camera Created!!
+[2026-07-18 23:13:20.044] [APP] [info] [CameraSystem.cpp:45] Camera System Started!!
+[2026-07-18 23:13:20.045] [APP] [info] [RenderSystem.cpp:27] Render System Started!!
+[2026-07-18 23:13:20.045] [APP] [info] [ParticleSystem.cpp:38] Particle System Started!!
+[2026-07-18 23:14:36.056] [APP] [info] [EditorApp.cpp:20] Editor Destructor!
+[2026-07-18 23:14:36.147] [APP] [info] [RenderSystem.cpp:20] Render System Removed from Registry
+[2026-07-18 23:14:36.147] [APP] [info] [ParticleSystem.cpp:23] Particle System Removed from Registry
+[2026-07-18 23:14:36.148] [APP] [info] [Scene.cpp:33] Scene Destroyed!!
+[2026-07-18 23:14:36.149] [APP] [info] [CameraSystem.cpp:14] Camera System Removed from Registry
+[2026-07-18 23:14:36.150] [APP] [info] [EditorCamera.cpp:54] Editor Camera Destroyed!!
+[2026-07-18 23:14:36.150] [APP] [info] [EditorLayer.cpp:63] Detached Editor Layer!
+[2026-07-18 23:14:36.151] [ENGINE] [info] [EngineApp.cpp:86] Before Render2D::Shutdown -- textures in cache: 33
+[2026-07-18 23:14:36.155] [ENGINE] [info] [EngineApp.cpp:90] Before Texture::Shutdown -- textures in cache: 33
+[2026-07-18 23:14:36.156] [ENGINE] [info] [EngineApp.cpp:94] After Texture::Shutdown -- textures in cache: 0
+[2026-07-18 23:14:36.310] [ENGINE] [info] [EngineApp.cpp:98] EngineApp Destructor!
+[2026-07-18 23:14:36.310] [ENGINE] [info] [Profiler.h:64] Cober::EngineApp::RunRender | calls=5396 total=66686.685ms avg=12.359ms min=8.882ms max=22.410ms
+[2026-07-18 23:14:36.311] [ENGINE] [info] [Profiler.h:64] Cober::Window::Init | calls=1 total=979.458ms avg=979.458ms min=979.458ms max=979.458ms
+[2026-07-18 23:14:36.312] [ENGINE] [info] [Profiler.h:64] Cober::EngineApp::ProcessEvents | calls=5396 total=769.960ms avg=0.143ms min=0.012ms max=91.689ms
+[2026-07-18 23:14:36.313] [ENGINE] [info] [Profiler.h:64] Cober::EngineApp::Start | calls=1 total=0.850ms avg=0.850ms min=0.850ms max=0.850ms
+[2026-07-18 23:14:36.313] [ENGINE] [info] [Profiler.h:64] Cober::EngineApp::RunEditor | calls=5396 total=8439.593ms avg=1.564ms min=1.134ms max=15.284ms
+[2026-07-18 23:14:36.313] [ENGINE] [info] [Timestep.h:23] Destroyed Timer
+[2026-07-18 23:14:36.356] [APP] [info] [EditorCamera.cpp:54] Editor Camera Destroyed!!
+[2026-07-18 23:14:36.369] [ENGINE] [info] [Window.cpp:79] Window destroyed
+[2026-07-18 23:14:36.376] [ENGINE] [info] [Window.cpp:84] SDL Quit

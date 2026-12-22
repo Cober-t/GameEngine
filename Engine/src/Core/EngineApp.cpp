@@ -83,8 +83,15 @@ namespace Cober
 		// but after Clear() the vector is empty so it's a no-op.
 		m_LayerStack.Clear();
 
+		LOG_CORE_INFO("Before Render2D::Shutdown -- textures in cache: {0}", Texture::GetTexturesLoadedCount());
+
 		Render2D::Shutdown();
+
+		LOG_CORE_INFO("Before Texture::Shutdown -- textures in cache: {0}", Texture::GetTexturesLoadedCount());
+
 		Texture::Shutdown();
+
+		LOG_CORE_INFO("After Texture::Shutdown -- textures in cache: {0}", Texture::GetTexturesLoadedCount());
 
 		GraphicsDevice::Shutdown();
 

@@ -254,8 +254,6 @@ void Framebuffer::Release()
     auto* device = GraphicsDevice::Get().GetDevice();
     if (!device) return;
 
-    // Wait for GPU idle before releasing textures to avoid
-    // Vulkan validation errors when textures are still in use.
     SDL_WaitForGPUIdle(device);
 
     for (auto* sampler : m_ColorAttachmentSamplers)
