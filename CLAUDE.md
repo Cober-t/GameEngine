@@ -1,0 +1,75 @@
+# CLAUDE.md — Punto de entrada para cualquier chat/agente
+
+Proyecto: **Cober Engine**. Es un motor de videojuegos en C++20 con su editor. El backend gráfico es SDL3 GPU: Vulkan, D3D12 o Metal.
+La meta a largo plazo es poder hacer juegos como Doom, Portal, Pokémon o Balatro.
+
+## El objetivo principal es APRENDER
+Este proyecto sirve para que el usuario aprenda **C++**, **desarrollo de videojuegos** y, sobre todo, **programación gráfica**. Casi todo lo que queda por hacer es trabajo de gráficos.
+El usuario quiere **dominar al 100 %** lo que hace el código. Eso manda sobre la velocidad:
+- **Revisa todos los cambios.** Nunca toques código en silencio. Antes de editar, explica qué vas a cambiar y por qué. Al terminar, da la lista de archivos tocados para que los revise en VS Code.
+- **Escribe él siempre que tenga valor didáctico.** En código nuevo con algo que aprender, no lo implementes tú: da la teoría, las instrucciones y los criterios de aceptación. Luego espera a que lo haga y corrígelo. Puedes escribir tú directamente lo mecánico (documentación, CMake repetitivo, renombrados, arreglos triviales), pero avisa siempre.
+- **Formato «ejercicio de universidad»**, obligatorio en la fase de gráficos (Fase 4 del roadmap) y recomendado en la migración (Fase 3):
+  1. Lectura: «Lee RTR4 cap. 5.2–5.3 (y PBR 3ª ed. 8.1) antes de seguir». Cita libro, capítulo y sección.
+  2. Objetivo: qué tiene que funcionar al acabar y cómo se comprueba (qué se ve en pantalla).
+  3. Pistas de implementación: archivos a tocar, structs y funciones de SDL GPU que va a necesitar, y trampas típicas. **Sin dar la solución completa** salvo que la pida.
+  4. Esperar. Cuando diga que ha terminado, revisa su código: corrección, rendimiento, estilo, y qué conceptos conviene repasar.
+- Explicaciones breves y precisas. Cuando enseñes, explica el **porqué**: qué hace la GPU y qué coste tiene.
+- Cuando dudes de algo, pregunta. Es mejor eso que suponer.
+
+## Orden de lectura
+1. `docs/ROADMAP.md`: fases y tareas. **Trabaja solo en la tarea que te asignen.**
+2. `docs/PROGRESO.md`: estado actual y bitácora. Léelo antes de empezar y actualízalo al terminar.
+3. `docs/DECISIONES.md`: registro de decisiones (ADR). No contradigas ninguna sin abrir otra nueva.
+4. `Engine/Engine.md`: qué hace cada módulo del motor. Obligatorio si tocas `Engine/`.
+5. `Editor/Editor.md`: paneles y flujo del editor. Obligatorio si tocas `Editor/`.
+6. `setup/SETUP.md`: scripts de compilación y configuración del entorno.
+
+## Reglas de trabajo
+- **Al iniciar una sesión**, antes de nada: resume en pocas líneas la tarea que toca. Di qué se va a hacer, qué podrá ver o usar el usuario al acabar, qué decisiones tendrá que tomar y qué partes escribirá él.
+- **Una tarea del roadmap por sesión.** Si descubres trabajo nuevo, añádelo al roadmap como tarea en vez de hacerlo «de paso».
+- Antes de codificar: resume el plan en 10 líneas como mucho y confírmalo con el usuario.
+- **Cada tarea termina con:** código, verificación (ver «Comandos»), `docs/PROGRESO.md` actualizado y, si toca, `Engine.md`/`Editor.md`/`SETUP.md` al día. Después, un commit con mensaje convencional (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`). **Antes del commit, el usuario revisa los cambios y lo aprueba.**
+- **La verificación, una sola vez, con la tarea acabada.** Nunca a cada paso.
+- **No cambies un test para que pase:** corrige el código. Si lo que cambia es el requisito, díselo al usuario antes de tocar el test.
+- Si tomas una decisión de arquitectura relevante, añade una entrada a `docs/DECISIONES.md`.
+- Idioma: la documentación y las explicaciones van en **español**. El código, los identificadores, los comentarios del código y los commits, en **inglés**.
+- **No subas ni fusiones ramas sin que el usuario lo pida.**
+- **Nunca subas a git libros ni documentos** (`*.pdf`, `*.epub`, `*.mobi`, `*.djvu`…). Están en la raíz como material de estudio y los ignora `.gitignore`.
+- `Launcher/` es una herramienta del flujo de trabajo (lanzador de proyectos con PySide6), **no forma parte del motor**. Solo se toca si una tarea lo pide.
+- Hay mucho código comentado, restos de la migración desde OpenGL. No lo borres sin preguntar: a veces es la referencia de lo que falta por migrar.
+
+## El proyecto de gráficos
+- **Migración OpenGL → SDL3 GPU (Fase 3):** se da por terminada cuando haya **paridad** con lo que hacía el backend OpenGL de la rama `main` (`Engine/*/Platforms/OpenGL`). La lista de capacidades está en `docs/ROADMAP.md`. Para consultar la versión OpenGL sin cambiar de rama: `git show main:Engine/src/Platforms/OpenGL/OpenGLShader.cpp`.
+- **Después (Fase 4):** se amplía el motor siguiendo los libros, en formato ejercicio.
+  - *Real-Time Rendering, 4th ed.* (`Realtime Rendering 4 edition.pdf`, en la raíz): la referencia principal para el tiempo real.
+  - *Physically Based Rendering, 3rd ed.* (`Physically Based Rendering HD (3rd Ed - 2016).pdf`, en la raíz): teoría de PBR y path tracing.
+  - Serie *Ray Tracing Gems* y papers: el usuario los irá añadiendo a la raíz. Pregúntale qué tiene antes de citarlos.
+
+## Mapa del repo
+- `Engine/`: biblioteca estática `Engine.lib`, el motor (ver `Engine/Engine.md`).
+- `Editor/`: ejecutable del editor (ImGui), enlaza `Engine` (ver `Editor/Editor.md`).
+- `Game/`: plantilla de juego (hoy, un Pong). Es el ejecutable `Game.exe`, que se lanza con `--project <ruta a project.json>`. `Game/ScriptModule/` es la DLL de scripts nativos, que todavía se compila con premake (ver `Engine.md`, módulo Scripting).
+- `assets/`, `Editor/assets/`, `Game/assets/`: tres copias casi iguales de los assets. Se unificarán en la tarea 2.5.
+- `libraries/`: dependencias. Unas son submódulos (`.gitmodules`) y otras están copiadas (ImGuizmo, lua, stb_*, premake).
+- `setup/`: scripts de desarrollo (ver `setup/SETUP.md`).
+- `Launcher/`: lanzador de proyectos, fuera del motor.
+- `build/`: la única carpeta de build válida (CMake + Visual Studio). Las carpetas `out/`, `Editor/build` y `Editor/out` son restos que se limpiarán en la Fase 2.
+
+## Comandos
+- Configurar: `cmake -S . -B build` (generador de Visual Studio por defecto).
+- Compilar: `cmake --build build --target Editor Game --config Debug`
+- Compilar y lanzar: `setup\BuildAndLaunch.bat Editor` o `setup\BuildAndLaunch.bat Game "<ruta>\Game"`.
+- **Verificación al acabar una tarea** (hasta que haya tests, tarea 2.8): 1) `cmake --build build --target Editor Game --config Debug` sin errores ni warnings nuevos; 2) el usuario arranca el Editor y el Game y confirma que lo afectado se ve y funciona. Claude puede lanzar los ejecutables, pero lo visual lo valida el usuario.
+- Desde Git Bash: `cmd //c "setup\\BuildAndLaunch.bat Editor"`.
+
+## Entorno
+- Windows 11, Visual Studio 2022 (MSVC), CMake 4.x, Python (para el Launcher y `setup/Setup.py`).
+- La ruta raíz está fijada a mano en `setup/BuildAndLaunch.bat`, en `Game/ScriptModule/premake5.lua` (que apunta a rutas de otro PC) y en `Launcher/projectGallery.json`. Si el proyecto cambia de equipo, hay que revisarlas (lo resolverá la Fase 2).
+
+## Convenciones de código (las que ya usa el proyecto)
+- Todo va en el `namespace Cober`. Las clases y los métodos se escriben en `PascalCase`. Los miembros llevan `m_`, los estáticos `s_` y los parámetros van en `camelCase`.
+- Para la propiedad de objetos se usan `Ref<T>` (`shared_ptr`) y `Unique<T>` (`unique_ptr`), con `CreateRef`/`CreateUnique` (`Core/Core.h`).
+- Las cabeceras usan include guards `#ifndef X_H`. Cada `.cpp` del motor empieza por `#include <pch.h>`.
+- Para el log se usan `LOG_CORE_*` en el motor y `LOG_*` en el cliente. Las aserciones, con `LOG_CORE_ASSERT`/`LOG_ASSERT`.
+- Para perfilar se usa `CB_PROFILE_FUNCTION()` / `CB_PROFILE_SCOPE(name)`.
+- Los shaders son HLSL, en `assets/shaders/source/<Nombre>.{vert,frag}.hlsl`. En tiempo de ejecución se compilan a SPIR-V con SDL_shadercross y quedan cacheados en `assets/shaders/compiled/`. Los `.glsl` son los antiguos de OpenGL.

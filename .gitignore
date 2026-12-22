@@ -19,3 +19,8 @@ build/
 *.vcxproj.user
 *.vs
 *.ini
+# Study material: never commit books or papers (ADR-004)
+*.pdf
+*.epub
+*.mobi
+*.djvu

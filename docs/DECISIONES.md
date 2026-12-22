@@ -1,0 +1,19 @@
+# Registro de decisiones (ADR)
+
+Formato: número, fecha, decisión, motivo. Para cambiar una decisión se abre otra nueva que la sustituya.
+
+## ADR-001 — El objetivo es aprender (2026-12-22)
+**Decisión:** el motor es, ante todo, un proyecto de aprendizaje de C++ y de gráficos. El usuario revisa todo cambio y escribe él el código con valor didáctico. Claude enseña, propone ejercicios y corrige (detalle en `CLAUDE.md`).
+**Motivo:** que el usuario domine el 100 % del código y pueda retomarlo tras meses sin trabajar en él.
+
+## ADR-002 — Criterio de fin de la migración: paridad con `main` (2026-12-22)
+**Decisión:** la migración OpenGL → SDL3 GPU termina cuando el motor hace en SDL3 GPU lo mismo que hacía el backend OpenGL de la rama `main`. No se añaden capacidades nuevas hasta entonces.
+**Motivo:** cerrar la migración con un objetivo medible antes de ampliar con los libros.
+
+## ADR-003 — Verificación sin tests automáticos, de momento (2026-12-22)
+**Decisión:** hasta la tarea 2.8, cada tarea se verifica con una compilación Debug de Editor y Game sin errores y con el usuario arrancando y probando lo afectado. Desde la 2.8 se añade `ctest`.
+**Motivo:** el proyecto no tiene tests. Gran parte de lo que se verifica es visual.
+
+## ADR-004 — Libros y documentos fuera de git (2026-12-22)
+**Decisión:** los PDF, EPUB y similares viven en la raíz del repo como material de estudio, pero `.gitignore` los excluye y nunca se suben.
+**Motivo:** derechos de autor y tamaño (el PBR ocupa unos 320 MB).
