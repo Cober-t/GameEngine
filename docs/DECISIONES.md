@@ -22,6 +22,6 @@ Formato: número, fecha, decisión, motivo. Para cambiar una decisión se abre o
 **Decisión:** el motor tendrá un servidor MCP propio (Fase 6). A través de él, Claude inspecciona y maneja el motor y los juegos en ejecución y hace pruebas intensivas: errores del motor, casos de uso y pruebas de juego con análisis durante X tiempo. La misma API se expone a quien desarrolla el juego para que registre sus propias herramientas y métricas. El usuario es el único desarrollador del motor y de los juegos. Los detalles técnicos (transporte, librería, hilos, seguridad) se deciden en la tarea 6.1.
 **Motivo:** que Claude pueda verificar y analizar los cambios por sí mismo, sin depender solo de la revisión visual del usuario, y que el usuario tenga una herramienta de análisis para sus juegos.
 
-## ADR-006 — Claude no genera arte ni audio (2026-12-22)
-**Decisión:** Claude nunca crea assets artísticos: imágenes, sprites, texturas, iconos, fuentes, modelos, animaciones, música ni efectos de sonido, tampoco provisionales. Los hace el usuario como parte del desarrollo de cada juego. El código (incluidos los shaders) no cuenta como arte.
-**Motivo:** el arte y el audio son parte del aprendizaje y de la autoría de los juegos del usuario.
+## ADR-006 — Claude no genera arte, audio ni efectos para los juegos (2026-12-22)
+**Decisión:** salvo que el usuario lo pida expresamente, Claude nunca crea assets: imágenes, sprites, texturas, iconos, fuentes, modelos 3D, animaciones, música ni efectos de sonido, tampoco provisionales. Los hace o los da el usuario como parte del desarrollo de cada juego. Los shaders y efectos visuales hechos por código solo se generan para pruebas internas y testeo del motor, nunca como parte de un videojuego salvo petición expresa.
+**Motivo:** el arte, el audio y el aspecto visual de los juegos son parte del aprendizaje y de la autoría del usuario.
