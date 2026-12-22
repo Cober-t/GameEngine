@@ -17,3 +17,7 @@ Formato: número, fecha, decisión, motivo. Para cambiar una decisión se abre o
 ## ADR-004 — Libros y documentos fuera de git (2026-12-22)
 **Decisión:** los PDF, EPUB y similares viven en la raíz del repo como material de estudio, pero `.gitignore` los excluye y nunca se suben.
 **Motivo:** derechos de autor y tamaño (el PBR ocupa unos 320 MB).
+
+## ADR-005 — Módulo MCP en el motor (2026-12-22)
+**Decisión:** el motor tendrá un servidor MCP propio (Fase 6). A través de él, Claude inspecciona y maneja el motor y los juegos en ejecución y hace pruebas intensivas: errores del motor, casos de uso y pruebas de juego con análisis durante X tiempo. La misma API se expone a quien desarrolla el juego para que registre sus propias herramientas y métricas. El usuario es el único desarrollador del motor y de los juegos. Los detalles técnicos (transporte, librería, hilos, seguridad) se deciden en la tarea 6.1.
+**Motivo:** que Claude pueda verificar y analizar los cambios por sí mismo, sin depender solo de la revisión visual del usuario, y que el usuario tenga una herramienta de análisis para sus juegos.

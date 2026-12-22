@@ -118,6 +118,24 @@ ECS sobre **EnTT**.
 ### Audio — `include/Audio`, `src/Audio`
 - `Audio.h/.cpp`: envoltorio estático de **miniaudio** (`miniaudio.h`, una sola cabecera incluida): `Init/Exit`, `LoadSound`, `Play`, `StopSound`, `LoopSound`, `SetVolume` y un pool de sonidos por nombre.
 
+### MCP — `include/MCP`, `src/MCP` *(planificado, Fase 6; todavía no existe)*
+Servidor **Model Context Protocol** (JSON-RPC 2.0) dentro del motor, para que Claude pueda manejar el motor y los juegos en ejecución.
+- **Usuarios:** Claude, para testeo intensivo del motor y de los juegos, y quien desarrolla el juego, que registra sus propias herramientas y métricas.
+- **Idea de diseño (por confirmar en la 6.1):**
+  - Las peticiones llegan por un hilo del servidor y **se encolan para ejecutarse en el hilo principal entre frames**, porque el ECS y la GPU no son thread-safe.
+  - Se activa con una opción y no entra en los builds `Dist`.
+- **Herramientas previstas:**
+  - Estado de la app.
+  - Entidades y componentes (leer y escribir).
+  - Escenas.
+  - Play, pausa y avanzar N frames.
+  - Inyectar entrada.
+  - Captura del framebuffer.
+  - Estadísticas de render y del profiler.
+  - Log.
+  - **Sesiones de observación** (grabar métricas durante X tiempo y devolver un resumen).
+- **API para el juego:** registrar herramientas y variables a vigilar desde el código y los scripts del juego.
+
 ---
 
 ## Dependencias (lo que usa cada módulo)

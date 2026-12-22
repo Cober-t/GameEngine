@@ -23,6 +23,7 @@ El usuario quiere **dominar al 100 %** lo que hace el código. Eso manda sobre l
 4. `Engine/Engine.md`: qué hace cada módulo del motor. Obligatorio si tocas `Engine/`.
 5. `Editor/Editor.md`: paneles y flujo del editor. Obligatorio si tocas `Editor/`.
 6. `setup/SETUP.md`: scripts de compilación y configuración del entorno.
+7. `docs/JUEGOS.md`: juegos de práctica que se desbloquean según las capacidades del motor.
 
 ## Reglas de trabajo
 - **Al iniciar una sesión**, antes de nada: resume en pocas líneas la tarea que toca. Di qué se va a hacer, qué podrá ver o usar el usuario al acabar, qué decisiones tendrá que tomar y qué partes escribirá él.
@@ -44,6 +45,18 @@ El usuario quiere **dominar al 100 %** lo que hace el código. Eso manda sobre l
   - *Real-Time Rendering, 4th ed.* (`Realtime Rendering 4 edition.pdf`, en la raíz): la referencia principal para el tiempo real.
   - *Physically Based Rendering, 3rd ed.* (`Physically Based Rendering HD (3rd Ed - 2016).pdf`, en la raíz): teoría de PBR y path tracing.
   - Serie *Ray Tracing Gems* y papers: el usuario los irá añadiendo a la raíz. Pregúntale qué tiene antes de citarlos.
+
+## El módulo MCP (Fase 6)
+- El usuario es el único desarrollador, tanto del motor como de los juegos que se hagan con él.
+- El motor tendrá un **servidor MCP propio**. Con él Claude podrá manejar el motor y los juegos en ejecución: inspeccionar entidades, inyectar entrada, avanzar frames, hacer capturas y grabar métricas durante X tiempo.
+- Ese servidor servirá para **testeo intensivo**: errores del motor, casos de uso y, sobre todo, pruebas de juego, de las que se sacan análisis y conclusiones.
+- La misma API queda **expuesta a quien programa el juego**, para que registre sus propias herramientas y métricas.
+- Cuando exista, úsalo para verificar las tareas en vez de depender solo de que el usuario mire la pantalla. Detalle en `docs/ROADMAP.md` (Fase 6) y en `docs/DECISIONES.md` (ADR-005).
+
+## Juegos de práctica
+- Al cerrar una tarea que desbloquea los requisitos de un juego de `docs/JUEGOS.md`, propónselo al usuario como posible siguiente tarea.
+- Esos juegos sirven para que aprenda desarrollo de videojuegos y para probar el motor. La teoría sale de *CS50's Introduction to Game Development* (Harvard).
+- Son **diseños propios inspirados en un género o mecánica**, nunca recreaciones de un juego existente (ni nombres, ni personajes, ni arte, ni niveles).
 
 ## Mapa del repo
 - `Engine/`: biblioteca estática `Engine.lib`, el motor (ver `Engine/Engine.md`).

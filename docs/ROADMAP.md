@@ -81,3 +81,40 @@ Viene del README original. Se detallará cuando se llegue.
 - [ ] Gamepads en el editor, event buffer, MovementSystem.
 - [ ] Física 3D, tilemap editor, animaciones y máquina de estados, UI de juego.
 - [ ] Exportar el juego desde el editor; Linux.
+
+## Fase 6 — Módulo MCP: el motor manejable por Claude (y por el desarrollador del juego)
+Es una parte pequeña del motor que expone un **servidor MCP** (Model Context Protocol, JSON-RPC 2.0) para que Claude pueda **inspeccionar, manejar y analizar** el motor y los juegos mientras se ejecutan. Hay dos usos:
+- **Desarrollo del motor:** pruebas intensivas para encontrar errores y validar casos de uso. Por ejemplo, comparar capturas con la rama `main` durante la migración.
+- **Desarrollo de juegos:** pruebas de juego intensivas. Se observan partes del juego durante X tiempo y se sacan análisis y conclusiones (rendimiento, balance, bloqueos, estados imposibles…).
+
+La API también la usa quien desarrolla el juego (el propio usuario), que podrá registrar desde el código del juego sus propias herramientas y métricas.
+El orden respecto a las Fases 3–5 está por decidir. Lo lógico es hacerla después de la 2.8 (tests), porque ayudaría a verificar la migración.
+- [ ] **6.1** Diseño, con un documento de propuesta + ADR:
+  - Transporte: stdio o HTTP local.
+  - Si se usa una librería C++ o JSON-RPC propio sobre nlohmann/json.
+  - Hilo del servidor y sincronización con el bucle del motor: las peticiones se encolan y se ejecutan en el hilo principal entre frames.
+  - Seguridad: solo en local, desactivable, quitado en `Dist`.
+  - Qué herramientas, recursos y prompts se exponen.
+
+  *Claude propone, el usuario decide.*
+- [ ] **6.2** Núcleo: el servidor MCP dentro del motor (`Engine/include/MCP`), con el handshake `initialize`, `tools/list` y `tools/call`, más un registro de herramientas. *Usuario/Mixto.*
+- [ ] **6.3** Herramientas del motor:
+  - Estado de la app y del modo de escena.
+  - Listar entidades y leer o escribir componentes.
+  - Cargar o recargar una escena.
+  - Play, pausa y avanzar N frames.
+  - Inyectar entrada (teclas, ratón, mando).
+  - **Captura del framebuffer** a PNG.
+  - Estadísticas de render y del profiler.
+  - Leer el log.
+
+  *Mixto.*
+- [ ] **6.4** Sesiones de observación: grabar métricas o eventos durante X segundos o frames (posiciones, colisiones, FPS, frame time, variables del juego) y devolver un resumen y los datos para analizarlos. *Mixto.*
+- [ ] **6.5** API para el juego: algo como `MCP::RegisterTool(...)` y `MCP::Watch("score", ...)` desde los scripts y el código del juego, para exponer herramientas y métricas propias. Documentado en `Engine.md` y en la plantilla `Game/`. *Usuario.*
+- [ ] **6.6** Integración con Claude Code: `.mcp.json` del proyecto, una guía de uso (cómo pedirle a Claude una sesión de testeo) y un primer caso real de testeo intensivo sobre el Pong de `Game/`, con su informe. *Mixto.*
+
+## Transversal — Juegos de práctica
+La lista está en `docs/JUEGOS.md`. Son juegos propios (inspirados en un género, no copias) que se van proponiendo a medida que el motor tiene lo que necesitan. Sirven para aprender desarrollo de videojuegos (con CS50 Game Development como teoría) y para probar el motor. Cada juego, cuando se elija, se convierte en una o varias tareas aquí.
+
+## Fase 7 — Planificar el futuro del motor (última tarea)
+- [ ] **7.1** Con todo lo anterior hecho: revisar el estado del motor y planificar la siguiente etapa con el usuario. Incluye las capacidades gráficas nuevas (más capítulos de RTR4/PBR, Ray Tracing Gems, papers, ray tracing por hardware si SDL GPU lo permite o hace falta otra API), las capacidades de motor y los juegos objetivo (Doom, Portal, Pokémon, Balatro). Se entrega un roadmap nuevo. *Claude propone, el usuario decide.*
